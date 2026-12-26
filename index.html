@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de fabricación · Guild Wars 2</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-width">
+      <p class="eyebrow" lang="en">Guild Wars 2 · Crafting Calculator</p>
+      <h1>Calculadora de fabricación</h1>
+    </div>
+  </header>
+  <main class="page-width">
+    <section class="panel toolbar" aria-label="Artículos y estrategia comercial">
+      <div class="toolbar-entry">
+        <form id="item-form" aria-label="Agregar artículo" novalidate>
+          <div class="field">
+            <label for="item-id" lang="en">Item ID</label>
+            <input id="item-id" name="itemId" type="text" inputmode="numeric"
+              autocomplete="off" required maxlength="16" placeholder="Ej. 50065"
+              aria-describedby="item-error">
+          </div>
+          <button type="submit">Agregar artículo</button>
+        </form>
+        <p id="item-status" class="message" role="status"></p>
+        <p id="item-error" class="message error" role="alert"></p>
+        <p id="storage-status" class="message" role="status"></p>
+        <button id="retry-restore" class="secondary-button restore-button" type="button" hidden>Recuperar artículos pendientes</button>
+      </div>
+      <div class="sale-control">
+        <label for="sale">Venta de artículos</label>
+        <select id="sale">
+          <option value="listing">Publicar oferta</option>
+          <option value="instant">Venta inmediata</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel economy" aria-labelledby="economy-title">
+      <h2 id="economy-title">Resumen económico</h2>
+      <dl id="economic-summary" class="economic-values" hidden></dl>
+      <div class="market-update">
+        <div>
+          <p id="market-status" role="status">Agrega un artículo para estimar costes e ingresos.</p>
+          <p class="market-date">Última consulta
+            <time id="market-date" hidden></time><span id="market-no-date">Sin consultar</span>
+            <span id="market-age" class="market-age" hidden>Precios desactualizados</span>
+          </p>
+        </div>
+        <button id="refresh-prices" class="secondary-button" type="button" disabled>Actualizar precios</button>
+      </div>
+    </section>
+
+    <div class="panels">
+      <div class="results">
+        <section class="panel" aria-labelledby="items-title">
+          <h2 id="items-title">Lista de artículos</h2>
+          <p id="items-empty" class="panel-note">Agrega un artículo para consultar sus recetas.</p>
+          <table id="items-table" aria-labelledby="items-title" hidden>
+            <thead>
+              <tr>
+                <th scope="col">Artículo</th><th scope="col">Cantidad</th><th scope="col">Beneficio</th>
+                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="items"></tbody>
+          </table>
+        </section>
+        <section id="recipe-detail" class="panel" aria-labelledby="article-detail-title" hidden>
+          <h2 id="article-detail-title" tabindex="-1">Detalle del artículo</h2>
+          <div class="recipe-info">
+            <h3 id="recipe-item"></h3>
+            <p id="article-method-info"></p>
+            <dl id="article-economy" class="economic-values article-economy" hidden></dl>
+          </div>
+          <details id="article-recipe" class="plan-options">
+            <summary>Receta e ingredientes directos</summary>
+            <label for="recipe">Receta</label>
+            <select id="recipe" aria-describedby="recipe-conditions"></select>
+            <p id="recipe-conditions"></p>
+            <p id="recipe-warning" class="notice" hidden></p>
+            <table aria-label="Ingredientes directos">
+              <thead>
+                <tr><th scope="col">Ingrediente</th><th scope="col">Por fabricación</th></tr>
+              </thead>
+              <tbody id="ingredients"></tbody>
+            </table>
+          </details>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="plan-title">
+        <h2 id="plan-title">Plan de materiales</h2>
+        <div id="plan-filters" class="plan-filters" role="group" aria-label="Filtrar por acción" hidden>
+          <button type="button" data-action="all" aria-pressed="true" aria-controls="plan-details">Todo</button>
+          <button type="button" data-action="instant" aria-pressed="false" aria-controls="plan-details">Comprar</button>
+          <button type="button" data-action="order" aria-pressed="false" aria-controls="plan-details">Pedir</button>
+          <button type="button" data-action="craft" aria-pressed="false" aria-controls="plan-details">Fabricar</button>
+        </div>
+        <p id="plan-status" class="panel-note" role="status">Agrega un artículo para calcular el plan.</p>
+        <div id="plan-details" hidden></div>
+        <p id="plan-filter-empty" class="panel-note" role="status" hidden>No hay materiales para esta acción.</p>
+        <button id="retry-plan" class="secondary-button" type="button" hidden>Reintentar cálculo</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
